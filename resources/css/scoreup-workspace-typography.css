@@ -1,0 +1,317 @@
+@font-face {
+    font-family: "Manrope Variable";
+    src: url("/fonts/manrope-latin-variable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+/* Shared type scale for staff pages and their portalled controls. */
+:root:has(.scoreup-workspace) {
+    --workspace-font: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+    --workspace-type-body: 0.875rem;
+    --workspace-type-navigation: 0.875rem;
+    --workspace-type-page: 1.5rem;
+    --workspace-type-section: 1.25rem;
+    --workspace-type-card: 1.125rem;
+    --workspace-type-button: 0.875rem;
+    --workspace-type-description: 0.8125rem;
+    --workspace-type-label: 0.8125rem;
+    --workspace-type-table-heading: 0.75rem;
+    --workspace-type-status: 0.75rem;
+    --workspace-type-stat: 2rem;
+    --workspace-type-stat-compact: 1.5rem;
+    --workspace-type-regular: 400;
+    --workspace-type-medium: 500;
+    --workspace-type-semibold: 600;
+    --workspace-type-bold: 700;
+    --workspace-leading-body: 1.6;
+    --workspace-leading-heading: 1.35;
+    --workspace-leading-control: 1.5;
+    --workspace-leading-navigation: 1.4286;
+    --workspace-leading-stat: 1.2;
+    --workspace-tracking-heading: -0.015em;
+    --workspace-tracking-card: -0.01em;
+    --workspace-tracking-table-heading: 0.035em;
+    --workspace-tracking-stat: -0.025em;
+}
+
+:root:has(.scoreup-workspace) body {
+    font-family: var(--workspace-font);
+    font-size: var(--workspace-type-body);
+    font-weight: var(--workspace-type-regular);
+    font-variant-numeric: lining-nums;
+    line-height: var(--workspace-leading-body);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        [data-sonner-toaster],
+        [data-slot="dialog-content"],
+        [data-slot="alert-dialog-content"],
+        [data-slot="dropdown-menu-content"],
+        [data-slot="select-content"],
+        [data-slot="tooltip-content"]
+    ) {
+    font-family: var(--workspace-font);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        [data-slot="dialog-title"],
+        [data-slot="alert-dialog-title"]
+    ) {
+    line-height: var(--workspace-leading-heading);
+    letter-spacing: var(--workspace-tracking-heading);
+}
+
+:root:has(.scoreup-workspace) h1 {
+    font-size: var(--workspace-type-page);
+    font-weight: var(--workspace-type-bold);
+}
+
+:root:has(.scoreup-workspace)
+    :is(h2, [data-slot="dialog-title"], [data-slot="alert-dialog-title"]) {
+    font-size: var(--workspace-type-section);
+    font-weight: var(--workspace-type-bold);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        h3,
+        h4,
+        h5,
+        h6,
+        .scoreup-type-card-title,
+        [data-slot="card-title"],
+        .scoreup-profile-edit summary
+    ) {
+    font-size: var(--workspace-type-card);
+    font-weight: var(--workspace-type-semibold);
+    line-height: var(--workspace-leading-heading);
+    letter-spacing: var(--workspace-tracking-card);
+}
+
+:root:has(.scoreup-workspace)
+    :where(
+        p,
+        li,
+        dd,
+        td,
+        th[scope="row"],
+        [role="cell"],
+        [role="rowheader"],
+        a
+    ) {
+    font-size: var(--workspace-type-body);
+    line-height: var(--workspace-leading-body);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        strong,
+        b,
+        th[scope="row"],
+        [role="rowheader"],
+        .scoreup-profile-identity
+    ) {
+    font-weight: var(--workspace-type-semibold);
+}
+
+:root:has(.scoreup-workspace)
+    :where(a):not([data-slot="button"], .scoreup-type-action) {
+    font-weight: var(--workspace-type-medium);
+}
+
+:root:has(.scoreup-workspace) :is(label, legend, dt, [data-slot="label"]) {
+    font-size: var(--workspace-type-label);
+    font-weight: var(--workspace-type-medium);
+    line-height: var(--workspace-leading-control);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        input,
+        select,
+        textarea,
+        option,
+        optgroup,
+        [data-slot="select-trigger"],
+        [data-slot="select-item"]
+    ) {
+    font-family: var(--workspace-font);
+    font-size: var(--workspace-type-body);
+    font-weight: var(--workspace-type-regular);
+    line-height: var(--workspace-leading-control);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(button, [role="button"], [data-slot="button"], .scoreup-type-action) {
+    font-size: var(--workspace-type-button);
+    font-weight: var(--workspace-type-semibold);
+    line-height: var(--workspace-leading-control);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace) .scoreup-settings-link {
+    font-size: clamp(0.8125rem, 1.05vw, 1rem);
+    font-weight: var(--workspace-type-medium);
+    line-height: var(--workspace-leading-navigation);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(.scoreup-settings-heading, [data-settings="true"] .scoreup-workspace-title) {
+    font-size: clamp(1.25rem, 1.65vw, 1.625rem);
+    font-weight: var(--workspace-type-semibold);
+    line-height: var(--workspace-leading-heading);
+    letter-spacing: var(--workspace-tracking-heading);
+}
+
+:root:has(.scoreup-workspace)
+    .scoreup-side
+    :is(.scoreup-side-link, .scoreup-appearance button) {
+    font-family: var(--workspace-font);
+    font-size: 1.125rem;
+    font-weight: var(--workspace-type-medium);
+    line-height: var(--workspace-leading-navigation);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(th:not([scope="row"]), [role="columnheader"]) {
+    font-size: var(--workspace-type-table-heading);
+    font-weight: var(--workspace-type-bold);
+    line-height: var(--workspace-leading-control);
+    letter-spacing: var(--workspace-tracking-table-heading);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        td,
+        [role="cell"],
+        [data-slot="dropdown-menu-item"],
+        [data-slot="dropdown-menu-checkbox-item"],
+        [data-slot="dropdown-menu-radio-item"],
+        [data-sonner-toast]
+    ) {
+    font-size: var(--workspace-type-body);
+    font-weight: var(--workspace-type-regular);
+    line-height: var(--workspace-leading-control);
+}
+
+:root:has(.scoreup-workspace) :is(td, [role="cell"]) {
+    line-height: var(--workspace-leading-body);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        [data-slot="dropdown-menu-label"],
+        [data-slot="select-label"],
+        [data-sonner-toast] [data-title],
+        [data-slot="alert-title"]
+    ) {
+    font-size: var(--workspace-type-body);
+    font-weight: var(--workspace-type-semibold);
+    line-height: var(--workspace-leading-control);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        small,
+        time,
+        .scoreup-type-description,
+        .scoreup-type-stat-label,
+        [data-slot="dialog-description"],
+        [data-slot="alert-dialog-description"],
+        [data-slot="alert-description"],
+        [data-sonner-toast] [data-description]
+    ) {
+    font-size: var(--workspace-type-description);
+    font-weight: var(--workspace-type-regular);
+    line-height: var(--workspace-leading-body);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        .scoreup-type-status,
+        [data-slot="badge"],
+        [data-slot="tooltip-content"]
+    ) {
+    font-size: var(--workspace-type-status);
+    font-weight: var(--workspace-type-medium);
+    line-height: var(--workspace-leading-control);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    :is(.scoreup-type-stat, .scoreup-type-stat-compact) {
+    font-size: var(--workspace-type-stat);
+    font-weight: var(--workspace-type-bold);
+    line-height: var(--workspace-leading-stat);
+    letter-spacing: var(--workspace-tracking-stat);
+}
+
+:root:has(.scoreup-workspace) .scoreup-type-stat-compact {
+    font-size: var(--workspace-type-stat-compact);
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        .scoreup-type-stat,
+        .scoreup-type-stat-compact,
+        .scoreup-type-number,
+        td,
+        td time,
+        [role="cell"],
+        .font-mono,
+        pre,
+        code
+    ) {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root:has(.scoreup-workspace) :is(.font-mono, pre, code) {
+    font-family: var(--workspace-font);
+    letter-spacing: normal;
+}
+
+:root:has(.scoreup-workspace)
+    nav[aria-label="Pagination"]
+    :is(a, button, span[aria-current="page"]),
+:root:has(.scoreup-workspace)
+    :is([data-slot="pagination-link"], [data-slot="pagination-ellipsis"]) {
+    font-size: var(--workspace-type-body);
+    font-weight: var(--workspace-type-medium);
+    line-height: var(--workspace-leading-control);
+    font-variant-numeric: lining-nums tabular-nums;
+}
+
+:root:has(.scoreup-workspace) .scoreup-profile-avatar {
+    font-size: var(--workspace-type-label);
+    font-weight: var(--workspace-type-bold);
+    line-height: var(--workspace-leading-heading);
+}
+
+:root:has(.scoreup-workspace)
+    .scoreup-profile-hero-avatar
+    .scoreup-profile-avatar {
+    font-size: clamp(1.9rem, 2.9vw, 3.4rem);
+    font-weight: var(--workspace-type-semibold);
+}
+
+@media (max-width: 40rem) {
+    :root:has(.scoreup-workspace) {
+        --workspace-type-page: 1.25rem;
+    }
+}

@@ -1,0 +1,364 @@
+.scoreup-data-table {
+    --dt-surface: #fff;
+    --dt-text: #111827;
+    --dt-muted: #536176;
+    --dt-line: #dce2eb;
+    --dt-header: #f5f6f8;
+    --dt-hover: #fcf2f3;
+    --dt-accent: #b0000c;
+    --dt-focus: #e30613;
+    --dt-positive: #16603e;
+    --dt-warning: #804c06;
+    --dt-danger: #a81224;
+    width: 100%;
+    min-width: 0;
+    contain: inline-size;
+    color: var(--dt-text);
+    background: var(--dt-surface);
+    border: 1px solid var(--dt-line);
+    border-radius: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.dark .scoreup-data-table {
+    --dt-surface: #171f2e;
+    --dt-text: #f2f5fb;
+    --dt-muted: #b3c1d4;
+    --dt-line: #334154;
+    --dt-header: #202b3e;
+    --dt-hover: #292438;
+    --dt-accent: #ff9ea5;
+    --dt-focus: #ff8790;
+    --dt-positive: #93e1b2;
+    --dt-warning: #ffd68e;
+    --dt-danger: #ffabb4;
+    color-scheme: dark;
+}
+
+.scoreup-data-table :focus-visible {
+    outline: 2px solid var(--dt-focus);
+    outline-offset: 2px;
+}
+
+.scoreup-table-toolbar,
+.scoreup-table-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    padding: 0.85rem clamp(0.85rem, 2vw, 1.25rem);
+}
+
+.scoreup-table-toolbar {
+    border-bottom: 1px solid var(--dt-line);
+}
+.scoreup-table-footer {
+    border-top: 1px solid var(--dt-line);
+    color: var(--dt-muted);
+}
+.scoreup-table-footer p {
+    margin: 0 auto 0 0;
+}
+.scoreup-table-footer label,
+.scoreup-table-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+.scoreup-table-filter {
+    max-width: 100%;
+}
+.scoreup-table-filter select {
+    min-width: 0;
+    max-width: 14rem;
+}
+
+.scoreup-table-search {
+    display: flex;
+    align-items: center;
+    flex: 1 1 13rem;
+    max-width: 25rem;
+    min-width: 0;
+    gap: 0.65rem;
+    padding-inline: 0.75rem;
+    color: var(--dt-muted);
+    border: 1px solid var(--dt-line);
+    border-radius: 0.625rem;
+}
+
+.scoreup-table-search svg {
+    flex: none;
+}
+.scoreup-data-table .scoreup-table-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--dt-text);
+    outline: none;
+    font: inherit;
+}
+.scoreup-table-search:focus-within {
+    border-color: var(--dt-focus);
+}
+.scoreup-table-search input::placeholder {
+    color: var(--dt-muted);
+}
+
+.scoreup-data-table :is(select, .scoreup-table-reset) {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--dt-line);
+    border-radius: 0.5rem;
+    color: var(--dt-text);
+    background-color: var(--dt-surface);
+    font: inherit;
+}
+
+.scoreup-table-reset {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+}
+.scoreup-data-table .scoreup-table-reset:hover {
+    background: var(--dt-hover);
+    color: var(--dt-accent);
+}
+.scoreup-table-filter select:has(option:checked:not([value=''])) {
+    border-color: var(--dt-focus);
+    color: var(--dt-accent);
+}
+
+.scoreup-table-viewport {
+    position: relative;
+    width: 100%;
+    max-height: min(66dvh, 48rem);
+    min-height: 0;
+    overflow: auto;
+    scrollbar-color: var(--dt-muted) var(--dt-header);
+}
+
+.scoreup-table-viewport:focus-visible {
+    outline-offset: -2px;
+}
+.scoreup-table-viewport table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    text-align: start;
+}
+.scoreup-table-viewport :is(th, td) {
+    padding: 0.75rem clamp(0.8rem, 1.45vw, 1.25rem);
+    text-align: start;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--dt-line);
+}
+.scoreup-table-viewport thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    font-weight: 600;
+    color: var(--dt-muted);
+    background: var(--dt-header);
+    white-space: nowrap;
+}
+.scoreup-table-viewport
+    :is(th, td):is([data-column='actions'], [data-column='details']) {
+    position: sticky;
+    inset-inline-end: 0;
+    border-inline-start: 1px solid var(--dt-line);
+}
+.scoreup-table-viewport
+    tbody
+    td:is([data-column='actions'], [data-column='details']) {
+    z-index: 1;
+    background: var(--dt-surface);
+}
+.scoreup-table-viewport
+    thead
+    th:is([data-column='actions'], [data-column='details']) {
+    z-index: 3;
+}
+.scoreup-table-viewport tbody tr:last-child > * {
+    border-bottom: 0;
+}
+.scoreup-table-viewport tbody :is(th, td) {
+    transition: background-color 150ms ease;
+}
+.scoreup-table-viewport
+    tbody
+    tr:is(:hover, :focus-within, [data-selected='true'])
+    > * {
+    background: var(--dt-hover);
+}
+.scoreup-table-viewport tr[data-highlight='true'] > :first-child,
+.scoreup-table-viewport tr[data-selected='true'] > :first-child {
+    box-shadow: inset 3px 0 var(--dt-focus);
+}
+.scoreup-table-viewport [data-align='end'] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+.scoreup-table-viewport [data-align='center'] {
+    text-align: center;
+}
+.scoreup-table-viewport [data-primary='true'] {
+    font-weight: 700;
+    color: var(--dt-accent);
+}
+.scoreup-table-viewport th[scope='row'] {
+    min-width: 9rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.scoreup-table-copy {
+    min-width: min(18rem, 65vw);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.scoreup-table-matchup {
+    min-width: min(24rem, 80vw);
+}
+.scoreup-data-table .scoreup-match-team[data-winner='true'] {
+    color: var(--dt-accent);
+}
+.scoreup-data-table .scoreup-medal-heading[data-medal='gold'] {
+    color: var(--dt-warning);
+}
+.scoreup-data-table .scoreup-medal-heading[data-medal='bronze'] {
+    color: var(--dt-danger);
+}
+
+.scoreup-table-sort {
+    display: inline-flex;
+    gap: 0.35rem;
+    align-items: center;
+    cursor: pointer;
+    letter-spacing: inherit;
+}
+.scoreup-table-sort svg {
+    flex: none;
+    opacity: 0.55;
+}
+.scoreup-table-sort:hover,
+th[aria-sort] .scoreup-table-sort {
+    color: var(--dt-accent);
+}
+th[aria-sort] .scoreup-table-sort svg {
+    opacity: 1;
+}
+
+.scoreup-table-badge {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    color: var(--dt-muted);
+    background: color-mix(in srgb, currentColor 9%, var(--dt-surface));
+    border: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.scoreup-table-badge[data-tone='positive'] {
+    color: var(--dt-positive);
+}
+.scoreup-table-badge[data-tone='warning'] {
+    color: var(--dt-warning);
+}
+.scoreup-table-badge[data-tone='danger'] {
+    color: var(--dt-danger);
+}
+
+.scoreup-table-actions,
+.scoreup-table-footer nav,
+.scoreup-table-footer nav > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.scoreup-table-action,
+.scoreup-table-footer nav button {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border: 1px solid var(--dt-line);
+    border-radius: 0.5rem;
+    color: var(--dt-text);
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+.scoreup-table-action svg {
+    width: 1rem;
+    height: 1rem;
+}
+.scoreup-table-action:hover,
+.scoreup-table-action[data-danger],
+.scoreup-table-footer nav button:hover:not(:disabled) {
+    color: var(--dt-accent);
+    background: var(--dt-hover);
+}
+.scoreup-table-footer nav button[aria-current='page'] {
+    color: #fff;
+    background: #b0000c;
+    border-color: #b0000c;
+}
+.scoreup-table-footer nav button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.scoreup-table-empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.7rem;
+    padding: 1.8rem 0.5rem;
+    text-align: center;
+    color: var(--dt-muted);
+}
+.scoreup-table-empty > svg {
+    color: var(--dt-accent);
+}
+.scoreup-table-skeleton {
+    display: block;
+    width: 80%;
+    min-width: 2rem;
+    height: 0.85rem;
+    border-radius: 0.3rem;
+    background: var(--dt-line);
+    animation: scoreup-table-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes scoreup-table-pulse {
+    to {
+        opacity: 0.4;
+    }
+}
+
+@media (max-width: 36rem) {
+    .scoreup-table-search {
+        flex-basis: 100%;
+        max-width: none;
+    }
+    .scoreup-table-filter select {
+        max-width: min(12rem, 50vw);
+    }
+    .scoreup-table-footer nav {
+        flex-basis: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scoreup-data-table * {
+        animation: none;
+        transition: none;
+    }
+}

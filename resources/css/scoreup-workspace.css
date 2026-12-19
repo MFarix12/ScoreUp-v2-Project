@@ -1,0 +1,1206 @@
+/* Workspace tokens include portalled account menus, dialogs and toasts. */
+:root:has(.scoreup-workspace) {
+    --workspace-navy: #111827;
+    --workspace-red: #e30613;
+    --workspace-deep-red: #b0000c;
+    --workspace-red-ink: var(--workspace-deep-red);
+    --workspace-red-wash: #fcebed;
+    --workspace-red-line: #eaa1a6;
+    --workspace-shadow: 0 1px 3px #1118270c, 0 5px 16px #11182706;
+    --workspace-hover-shadow: 0 10px 28px #11182719;
+    --workspace-header-height: 3.75rem;
+
+    --workspace-success: #166534;
+    --workspace-success-wash: #eaf7ee;
+    --workspace-warning: #854d0e;
+    --workspace-warning-wash: #fff5dc;
+    --font-sans: var(--workspace-font);
+    --background: #f5f6f8;
+    --foreground: var(--workspace-navy);
+    --card: #ffffff;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: var(--workspace-red);
+    --primary-foreground: #ffffff;
+    --secondary: #e9edf3;
+    --secondary-foreground: var(--foreground);
+    --muted: #edf0f5;
+    --muted-foreground: #536176;
+    --accent: var(--workspace-red-wash);
+    --accent-foreground: var(--workspace-red-ink);
+    --destructive: var(--workspace-deep-red);
+    --destructive-foreground: var(--workspace-red-ink);
+    --border: #dce2eb;
+    --input: #acb8c7;
+    --ring: var(--workspace-red);
+    --chart-1: var(--workspace-red);
+    --chart-2: #52627a;
+    --chart-3: #a94552;
+    --chart-4: #78849b;
+    --chart-5: var(--workspace-deep-red);
+    --sidebar: var(--workspace-navy);
+    --sidebar-foreground: #c3cddc;
+    --sidebar-border: #ffffff20;
+    --workspace-side-hover: #ffffff0f;
+    --workspace-side-active: #372330;
+    --workspace-side-ink: #ffabb2;
+    --workspace-side-line: #a15c67;
+}
+
+:root.dark:has(.scoreup-workspace) {
+    --workspace-red-ink: #ffabb2;
+    --workspace-red-wash: #38202c;
+    --workspace-red-line: #8b4552;
+    --workspace-shadow: 0 4px 16px #0307122e;
+    --workspace-hover-shadow: 0 12px 30px #03071270;
+    --workspace-success: #9ce5b4;
+    --workspace-success-wash: #163628;
+    --workspace-warning: #ffd58d;
+    --workspace-warning-wash: #382e1f;
+    --background: #0e1522;
+    --foreground: #f5f6f8;
+    --card: #182233;
+    --popover: #1c283b;
+    --secondary: #263448;
+    --muted: #213046;
+    --muted-foreground: #b2bdcd;
+    --border: #334359;
+    --input: #5d6e87;
+    --ring: #ffabb2;
+    --chart-1: #ff7583;
+    --chart-2: #a7b5cb;
+    --chart-3: #d56778;
+    --chart-4: #818fa6;
+    --chart-5: #f9b0b9;
+}
+
+.scoreup-workspace {
+    --side-width: clamp(14rem, 19vw, 22.5rem);
+    --workspace-gutter: clamp(0.85rem, 2.05vw, 2.5rem);
+    display: grid;
+    min-width: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--workspace-font);
+}
+
+.scoreup-workspace[data-collapsed="true"] {
+    --side-width: 4.6rem;
+}
+
+.scoreup-workspace-body {
+    display: grid;
+    grid-template-areas: "header" "main";
+    grid-template-rows: var(--workspace-header-height) minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+}
+
+.scoreup-workspace[data-settings="true"] .scoreup-workspace-body {
+    grid-template-areas: "header" "settings" "main";
+    grid-template-rows: var(--workspace-header-height) auto minmax(0, 1fr);
+}
+
+.scoreup-workspace-header {
+    grid-area: header;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    min-width: 0;
+    border-bottom: 1px solid var(--border);
+    padding-inline: var(--workspace-gutter);
+    background: var(--card);
+}
+
+.scoreup-workspace-page {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.scoreup-workspace-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.scoreup-workspace-main {
+    grid-area: main;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    background: radial-gradient(
+        ellipse at 89% 0,
+        color-mix(in srgb, var(--workspace-red) 4%, transparent),
+        transparent 42%
+    );
+}
+
+.scoreup-workspace-content {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(1rem, 2.5vw, 2.5rem) var(--workspace-gutter);
+}
+
+.scoreup-shell-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.7rem;
+    cursor: pointer;
+    transition:
+        background-color 160ms,
+        color 160ms;
+}
+
+.scoreup-shell-button {
+    width: 2.3rem;
+    height: 2.3rem;
+}
+
+.scoreup-shell-button svg,
+.scoreup-side-link svg,
+.scoreup-appearance svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+}
+
+.scoreup-profile-display {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: clamp(0.35rem, 1.2vw, 0.65rem);
+    max-width: min(51%, 21rem);
+}
+
+.scoreup-profile-display > [data-slot="avatar"] {
+    width: clamp(1.65rem, 5vw, 2.25rem);
+    height: clamp(1.65rem, 5vw, 2.25rem);
+}
+.scoreup-shell-button:hover {
+    background: var(--muted);
+}
+
+.scoreup-profile-avatar {
+    background: var(--workspace-red-wash);
+    color: var(--workspace-red-ink);
+}
+
+.scoreup-profile-identity {
+    min-width: 0;
+    text-align: left;
+}
+
+.scoreup-profile-identity > * {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.scoreup-profile-identity small {
+    color: var(--muted-foreground);
+}
+
+.scoreup-side-desktop {
+    display: none;
+    min-height: 0;
+    min-width: 0;
+    border-inline-end: 1px solid var(--sidebar-border);
+}
+
+.scoreup-side {
+    --side-inset: clamp(0.9rem, 1.47vw, 1.75rem);
+    --side-icon-size: 1.5rem;
+    --side-row-gap: 0.5rem;
+    --side-control-height: 3.75rem;
+    --side-link-padding: clamp(0.625rem, 0.84vw, 1rem);
+    --side-link-gap: clamp(0.65rem, 0.85vw, 1rem);
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    flex-direction: column;
+    overflow: clip;
+    background-color: var(--sidebar);
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px),
+        radial-gradient(ellipse at 0 100%, #e306131c, transparent 52%),
+        radial-gradient(ellipse at 100% 82%, #b0000c24, transparent 57%);
+    background-size:
+        2rem 2rem,
+        2rem 2rem,
+        100% 100%,
+        100% 100%;
+    color: var(--sidebar-foreground);
+}
+
+.scoreup-side-brand {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: var(--workspace-header-height);
+    border-bottom: 1px solid var(--sidebar-border);
+    padding-inline: var(--side-inset);
+    color: #ffffff;
+}
+
+.scoreup-side-logo {
+    width: clamp(10rem, 13.4vw, 16rem);
+}
+
+.scoreup-side-home {
+    display: block;
+    min-width: 0;
+}
+
+.scoreup-side .scoreup-collapse-button {
+    width: clamp(1.75rem, 2vw, 2.35rem);
+    height: clamp(1.75rem, 2vw, 2.35rem);
+    border-radius: 0.5rem;
+    color: var(--sidebar-foreground);
+}
+
+.scoreup-side .scoreup-collapse-button:hover {
+    background: var(--workspace-side-hover);
+    color: #ffffff;
+}
+
+.scoreup-side-nav {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: 0;
+    gap: var(--side-row-gap);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y;
+    padding: 0.625rem var(--side-inset) 1rem;
+    scroll-padding-block: 0.625rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scoreup-side-nav:focus-visible {
+    outline: 2px solid var(--workspace-side-ink);
+    outline-offset: -2px;
+}
+
+.scoreup-side-nav::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.scoreup-side-footer {
+    display: grid;
+    flex: none;
+    gap: 0.625rem;
+    padding: 0.75rem var(--side-inset) 1rem;
+}
+
+.scoreup-side-link {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: var(--side-control-height);
+    align-items: center;
+    gap: var(--side-link-gap);
+    border: 1px solid transparent;
+    border-radius: 0.72rem;
+    padding: 0.75rem var(--side-link-padding);
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+        background-color 160ms,
+        border-color 160ms,
+        color 160ms;
+}
+
+.scoreup-side-nav .scoreup-side-link {
+    flex: none;
+}
+
+.scoreup-side-link svg,
+.scoreup-side .scoreup-appearance svg {
+    width: var(--side-icon-size);
+    height: var(--side-icon-size);
+    flex: none;
+    stroke-width: 1.7;
+}
+
+.scoreup-side-link span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.scoreup-side-link:is(:hover, :focus-visible) {
+    border-color: var(--sidebar-border);
+    background: var(--workspace-side-hover);
+    color: #ffffff;
+}
+
+.scoreup-side-link[aria-current] {
+    border-color: var(--workspace-side-line);
+    background: var(--workspace-side-active);
+    color: var(--workspace-side-ink);
+}
+
+.scoreup-side-link[aria-current]:hover {
+    border-color: var(--workspace-side-ink);
+}
+
+.scoreup-side-link::before {
+    position: absolute;
+    inset-block: 0.35rem;
+    inset-inline-start: -1px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--workspace-red);
+    opacity: 0;
+    transform: scaleY(0.65);
+    pointer-events: none;
+    content: "";
+    transition:
+        opacity 160ms,
+        transform 160ms;
+}
+
+.scoreup-side-link[aria-current]::before {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+.scoreup-side[data-collapsed="true"] {
+    --side-inset: 0.55rem;
+}
+
+.scoreup-side[data-collapsed="true"] .scoreup-side-brand {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    padding: 0.5rem 0.25rem 0.25rem;
+}
+
+.scoreup-side[data-collapsed="true"] .scoreup-collapse-button {
+    width: 1.85rem;
+    height: 1.85rem;
+}
+
+.scoreup-side[data-collapsed="true"] .scoreup-side-link {
+    justify-content: center;
+    padding-inline: 0;
+}
+
+@media (max-height: 28rem) {
+    .scoreup-side-brand {
+        min-height: 3.25rem;
+    }
+
+    .scoreup-side-footer {
+        gap: 0.2rem;
+        padding-block: 0.3rem;
+    }
+}
+
+.scoreup-appearance {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    padding: 0.2rem;
+    background: var(--muted);
+}
+
+.scoreup-appearance[data-compact="true"] {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scoreup-appearance[data-icon-only="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.05rem;
+}
+
+.scoreup-appearance button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.15rem;
+    border-radius: 0.45rem;
+    padding: 0.3rem 0.65rem;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition:
+        color 160ms,
+        background-color 160ms,
+        box-shadow 160ms;
+}
+
+.scoreup-appearance[data-icon-only="true"] button {
+    min-height: 1.8rem;
+    padding-inline: 0;
+}
+
+.scoreup-appearance[data-icon-only="true"] svg {
+    width: 0.87rem;
+    height: 0.87rem;
+}
+
+.scoreup-appearance button:hover {
+    color: var(--foreground);
+}
+
+.scoreup-appearance button[aria-pressed="true"] {
+    background: var(--card);
+    color: var(--workspace-red-ink);
+    box-shadow: var(--workspace-shadow);
+}
+
+.scoreup-side .scoreup-appearance {
+    gap: 0.22rem;
+    border-color: var(--sidebar-border);
+    border-radius: 0.78rem;
+    padding: 0.23rem;
+    background: var(--workspace-side-hover);
+}
+
+.scoreup-side .scoreup-appearance button {
+    gap: 0.42rem;
+    min-width: 0;
+    min-height: calc(var(--side-control-height) - 0.5rem);
+    border-radius: 0.55rem;
+    padding: 0.2rem 0.3rem;
+    color: var(--sidebar-foreground);
+    font: inherit;
+}
+
+.scoreup-side .scoreup-appearance button span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.scoreup-side .scoreup-appearance[data-icon-only="true"] {
+    gap: 0.06rem;
+    padding-inline: 0.12rem;
+}
+
+.scoreup-side .scoreup-appearance[data-icon-only="true"] button {
+    padding-inline: 0;
+}
+
+.scoreup-side .scoreup-appearance button:hover {
+    background: #ffffff0b;
+    color: #ffffff;
+}
+
+.scoreup-side .scoreup-appearance button[aria-pressed="true"] {
+    background: var(--workspace-side-active);
+    color: var(--workspace-side-ink);
+    box-shadow: none;
+}
+
+:is(.scoreup-workspace, .scoreup-drawer)
+    .scoreup-side
+    :is(a, button):focus-visible {
+    outline-color: var(--workspace-side-ink);
+}
+
+.scoreup-settings-side {
+    grid-area: settings;
+    display: flex;
+    min-height: 0;
+    min-width: 0;
+    max-height: 42dvh;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+    --settings-inset: clamp(0.85rem, 2.5vw, 1.35rem);
+    background: var(--card);
+}
+
+.scoreup-settings-body {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1rem var(--settings-inset) 0.4rem;
+}
+
+.scoreup-settings-heading {
+    margin-bottom: 0.6rem;
+}
+
+.scoreup-settings-user {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    margin-bottom: 0.8rem;
+    padding: 0.8rem;
+    background: var(--background);
+}
+
+.scoreup-settings-user strong,
+.scoreup-settings-user span {
+    overflow-wrap: anywhere;
+}
+
+.scoreup-settings-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    border: 1px solid var(--workspace-red-line);
+}
+
+.scoreup-settings-group {
+    margin: 0 0 0.55rem;
+    color: var(--muted-foreground);
+}
+
+.scoreup-settings-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.scoreup-settings-link {
+    display: flex;
+    min-width: 0;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.25rem;
+    color: var(--muted-foreground);
+    transition:
+        color 160ms,
+        background-color 160ms,
+        border-color 160ms;
+}
+
+.scoreup-settings-link svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+    stroke-width: 1.7;
+}
+
+.scoreup-settings-link:is(:hover, :focus-visible) {
+    background: var(--muted);
+    color: var(--foreground);
+}
+
+.scoreup-settings-link[aria-current="page"] {
+    border-color: var(--workspace-red-line);
+    background: var(--workspace-red-wash);
+    color: var(--workspace-red-ink);
+}
+
+.scoreup-profile-hero {
+    display: grid;
+    justify-content: center;
+    padding-block: clamp(0.35rem, 0.75vw, 1rem) clamp(0.65rem, 1.6vw, 1.55rem);
+}
+
+.scoreup-profile-hero-avatar {
+    width: clamp(5rem, 8.4vw, 10rem);
+    height: clamp(5rem, 8.4vw, 10rem);
+    border: 1px solid var(--workspace-red-line);
+}
+
+.scoreup-profile-hero .scoreup-profile-camera {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--background);
+    border-radius: 50%;
+    box-shadow: var(--workspace-shadow);
+}
+
+.scoreup-profile-information {
+    display: grid;
+    gap: 1.35rem;
+    padding: 0.4rem;
+}
+
+.scoreup-profile-field {
+    position: relative;
+    min-width: 0;
+    padding-inline-start: 2.25rem;
+    overflow-wrap: anywhere;
+}
+
+.scoreup-profile-field svg {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 1.15rem;
+    height: 1.15rem;
+    transform: translateY(-50%);
+    color: var(--muted-foreground);
+}
+
+.scoreup-profile-field dt {
+    color: var(--muted-foreground);
+}
+
+.scoreup-profile-field dd {
+    margin-top: 0.15rem;
+}
+
+.scoreup-profile-edit summary {
+    display: flex;
+    min-height: 4.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem clamp(1rem, 2vw, 1.5rem);
+    border-radius: inherit;
+    list-style: none;
+    cursor: pointer;
+}
+
+.scoreup-profile-edit summary::-webkit-details-marker {
+    display: none;
+}
+
+.scoreup-profile-edit summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+}
+
+.scoreup-profile-edit summary svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--muted-foreground);
+    transition: transform 160ms ease;
+}
+
+.scoreup-profile-edit[open] summary svg {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 64rem) {
+    .scoreup-workspace {
+        --workspace-header-height: clamp(4.5rem, 5.85vw, 7rem);
+    }
+
+    .scoreup-workspace[data-settings="true"] .scoreup-workspace-body {
+        --settings-width: clamp(12rem, 21.1vw, 25rem);
+        --settings-header-height: clamp(3.75rem, 4.77vw, 5.65rem);
+        grid-template-areas: "settings header" "settings main";
+        grid-template-columns: var(--settings-width) minmax(0, 1fr);
+        grid-template-rows: var(--settings-header-height) minmax(0, 1fr);
+    }
+
+    .scoreup-settings-side {
+        --settings-inset: var(--workspace-gutter);
+        max-height: none;
+        border-bottom: 0;
+        border-inline-end: 1px solid var(--border);
+    }
+
+    .scoreup-settings-body {
+        padding-block-start: 0;
+    }
+
+    .scoreup-settings-heading {
+        display: flex;
+        min-height: var(--settings-header-height);
+        align-items: center;
+        margin-bottom: 1.3rem;
+    }
+
+    .scoreup-settings-user {
+        margin-bottom: clamp(0.8rem, 1.55vw, 1.8rem);
+        padding: clamp(0.75rem, 1vw, 1.15rem);
+    }
+
+    .scoreup-settings-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scoreup-settings-link {
+        justify-content: flex-start;
+        min-height: 3.1rem;
+        gap: 0.75rem;
+        padding: 0.65rem 0.9rem;
+    }
+}
+
+.scoreup-settings-content {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    gap: clamp(1rem, 1.65vw, 1.8rem);
+}
+
+.scoreup-settings-footer {
+    display: grid;
+    flex: none;
+    gap: 0.25rem;
+    padding: 0.75rem var(--settings-inset);
+    color: var(--muted-foreground);
+    text-align: center;
+}
+
+:root:has(.scoreup-workspace) .scoreup-settings-footer p {
+    font-size: var(--workspace-type-description);
+}
+
+.scoreup-theme-icon {
+    display: grid;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    place-items: center;
+    border-radius: 0.7rem;
+    background: var(--workspace-red-wash);
+    color: var(--workspace-red-ink);
+}
+
+.scoreup-theme-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.scoreup-theme-options button {
+    min-height: 2.6rem;
+}
+
+.scoreup-theme-options button[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.scoreup-theme-preview {
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+    padding: clamp(1rem, 2.1vw, 1.7rem);
+    background: var(--background);
+}
+
+.scoreup-photo-dialog {
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    background: var(--card);
+}
+
+.scoreup-photo-preview {
+    display: grid;
+    justify-items: center;
+    padding-block: 0.35rem;
+}
+
+.scoreup-photo-preview :is(canvas, .scoreup-profile-hero-avatar) {
+    width: clamp(6rem, 28dvh, 9.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    border: 1px solid var(--workspace-red-line);
+    border-radius: 50%;
+    background: var(--workspace-red-wash);
+}
+
+.scoreup-photo-controls {
+    display: grid;
+    gap: 0.65rem;
+}
+
+.scoreup-photo-controls label {
+    display: grid;
+    gap: 0.25rem;
+}
+
+:root:has(.scoreup-workspace) .scoreup-photo-dialog input[type="range"] {
+    width: 100%;
+    min-block-size: 1.5rem;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    accent-color: var(--primary);
+}
+
+.scoreup-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: #0e152284;
+    animation: scoreup-drawer-fade 170ms ease-out both;
+}
+
+.scoreup-drawer {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 41;
+    width: min(20rem, 89vw);
+    font-family: var(--workspace-font);
+    box-shadow: 12px 0 32px #0e15224f;
+    animation: scoreup-drawer-enter 190ms ease-out both;
+}
+
+@keyframes scoreup-drawer-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scoreup-drawer-enter {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+:is(.scoreup-workspace, .scoreup-drawer) :is(a, button):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+.scoreup-staff-card,
+.scoreup-workspace .scoreup-page-heading {
+    position: relative;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 1.05rem;
+    background: var(--card);
+    color: var(--card-foreground);
+    box-shadow: var(--workspace-shadow);
+}
+
+.scoreup-staff-card {
+    isolation: isolate;
+}
+
+.scoreup-staff-card-dark {
+    background: var(--workspace-navy);
+    color: #ffffff;
+}
+
+.scoreup-staff-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        13rem circle at var(--glow-x, 50%) var(--glow-y, 0%),
+        color-mix(in srgb, var(--workspace-red) 8%, transparent),
+        transparent
+    );
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+}
+
+.scoreup-workspace .scoreup-page-heading {
+    padding: 1.25rem 1.5rem;
+}
+
+.scoreup-workspace-main
+    :is(
+        input:not(
+            [type="checkbox"],
+            [type="radio"],
+            [type="file"],
+            [type="hidden"]
+        ),
+        select,
+        textarea
+    ) {
+    max-width: 100%;
+    background: var(--card);
+    color: var(--foreground);
+}
+
+.scoreup-workspace-main select {
+    text-overflow: ellipsis;
+}
+
+.scoreup-workspace-main input:focus-visible,
+.scoreup-workspace-main select:focus-visible,
+.scoreup-workspace-main textarea:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+}
+
+/* Adapt the shared staff forms and list surfaces to the workspace palette. */
+.scoreup-workspace-main .bg-white {
+    background-color: var(--card);
+}
+.scoreup-workspace-main .bg-slate-100 {
+    background-color: var(--muted);
+}
+.scoreup-workspace-main :is(.border-slate-100, .border-slate-200) {
+    border-color: var(--border);
+}
+.scoreup-workspace-main .border-slate-300 {
+    border-color: var(--input);
+}
+.scoreup-workspace-main .divide-slate-100 > :not(:last-child) {
+    border-color: var(--border);
+}
+.scoreup-workspace-main :is(.text-slate-400, .text-slate-500, .text-slate-600) {
+    color: var(--muted-foreground);
+}
+.scoreup-workspace-main .bg-red-50 {
+    background-color: var(--workspace-red-wash);
+}
+.scoreup-workspace-main .border-red-200 {
+    border-color: var(--workspace-red-line);
+}
+.scoreup-workspace-main .bg-emerald-50 {
+    background-color: var(--workspace-success-wash);
+}
+.scoreup-workspace-main :is(.text-emerald-700, .text-green-600) {
+    color: var(--workspace-success);
+}
+.scoreup-workspace-main .bg-amber-50 {
+    background-color: var(--workspace-warning-wash);
+}
+.scoreup-workspace-main .text-amber-700 {
+    color: var(--workspace-warning);
+}
+.scoreup-workspace-main :is(.text-\[\#111827\], .text-slate-900) {
+    color: var(--foreground);
+}
+.scoreup-workspace-main :is(.text-\[\#E30613\], .text-\[\#B0000C\]) {
+    color: var(--workspace-red-ink);
+}
+.scoreup-workspace-main .hover\:bg-red-50:hover {
+    background-color: var(--workspace-red-wash);
+}
+.scoreup-workspace-main .hover\:text-\[\#B0000C\]:hover {
+    color: var(--workspace-red-ink);
+}
+.scoreup-workspace-main .hover\:border-red-200:hover {
+    border-color: var(--workspace-red-line);
+}
+.scoreup-workspace-main :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 64rem) {
+    .scoreup-workspace {
+        grid-template-columns: var(--side-width) minmax(0, 1fr);
+        transition: grid-template-columns 200ms ease;
+    }
+
+    .scoreup-side-desktop {
+        display: block;
+    }
+
+    .scoreup-drawer-trigger,
+    .scoreup-drawer,
+    .scoreup-drawer-overlay {
+        display: none;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .scoreup-staff-card {
+        transition:
+            transform 175ms ease,
+            border-color 175ms ease,
+            box-shadow 175ms ease;
+    }
+
+    .scoreup-staff-card::before {
+        transition: opacity 175ms ease;
+    }
+
+    .scoreup-staff-card:hover:not(:has(.scoreup-staff-card:hover)) {
+        z-index: 1;
+        transform: translateY(-2px) scale(1.003);
+        border-color: var(--workspace-red-line);
+        box-shadow: var(--workspace-hover-shadow);
+    }
+
+    .scoreup-staff-card:hover:not(:has(.scoreup-staff-card:hover))::before {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.scoreup-workspace, .scoreup-drawer, .scoreup-drawer-overlay),
+    :is(.scoreup-workspace, .scoreup-drawer) :is(a, button),
+    .scoreup-profile-edit summary svg,
+    .scoreup-side-link::before {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* Shared operational layouts adapt to their content width, including narrow cards. */
+.scoreup-workspace .scoreup-form-grid,
+.scoreup-workspace .scoreup-form-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.scoreup-workspace .scoreup-form-grid > :not(label),
+.scoreup-workspace .scoreup-form-grid > label:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.scoreup-workspace .scoreup-form-grid > *,
+.scoreup-workspace .scoreup-form-fields > * {
+    min-width: 0;
+    margin-block: 0;
+}
+
+.scoreup-workspace .scoreup-form-grid > [data-slot="button"] {
+    justify-self: start;
+}
+
+.scoreup-workspace .scoreup-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.scoreup-workspace
+    :is(form, .scoreup-form-grid)
+    label:has(> :is(input, select, textarea)) {
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+:root:has(.scoreup-workspace)
+    :is(
+        .scoreup-workspace-main,
+        [data-slot="dialog-content"],
+        [data-slot="alert-dialog-content"]
+    )
+    :is(
+        input:not(
+            [type="checkbox"],
+            [type="radio"],
+            [type="hidden"],
+            [type="file"]
+        ),
+        select,
+        textarea,
+        [data-slot="select-trigger"]
+    ) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    min-block-size: 2.6rem;
+    border: 1px solid var(--input);
+    border-radius: 0.65rem;
+    padding-block: 0.45rem;
+    background-color: var(--card);
+    color: var(--foreground);
+}
+
+.scoreup-workspace-main
+    :is(
+        input[type="date"],
+        input[type="time"],
+        input[type="datetime-local"],
+        select
+    ) {
+    padding-inline: 0.65rem;
+}
+
+.scoreup-workspace-main textarea {
+    min-block-size: 6rem;
+    resize: vertical;
+}
+
+.scoreup-workspace-main :is(input[type="checkbox"], input[type="radio"]) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: none;
+    accent-color: var(--primary);
+}
+
+.scoreup-workspace-main input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.scoreup-workspace-main input[type="file"]::file-selector-button {
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.65rem;
+    margin-inline-end: 0.65rem;
+    background: var(--secondary);
+    color: var(--foreground);
+    cursor: pointer;
+}
+
+.scoreup-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    grid-auto-rows: 1fr;
+    gap: 1rem;
+}
+
+.scoreup-dashboard-stat > div {
+    min-width: 0;
+}
+
+.scoreup-dashboard-stat .scoreup-type-stat-label {
+    overflow-wrap: anywhere;
+}
+
+.scoreup-dashboard-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 1fr));
+    gap: 0.6rem;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .scoreup-dashboard-quick-actions a {
+        transition:
+            transform 150ms ease,
+            background-color 150ms ease,
+            border-color 150ms ease;
+    }
+
+    .scoreup-dashboard-quick-actions a:hover {
+        transform: translateY(-1px);
+    }
+
+}

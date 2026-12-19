@@ -1,0 +1,510 @@
+/* These styles apply to Staff Login and its portalled recovery dialog. */
+:is(.scoreup-login, .scoreup-login-dialog) {
+    --login-navy: #111827;
+    --login-red: #e30613;
+    --login-deep-red: #b0000c;
+    --login-white: #ffffff;
+    --login-gray: #f5f6f8;
+    --login-muted: color-mix(in srgb, var(--login-gray) 72%, var(--login-navy));
+    --login-tint: color-mix(in srgb, var(--login-red) 34%, var(--login-white));
+    --login-line: color-mix(in srgb, var(--login-white) 20%, var(--login-navy));
+    color: var(--login-white);
+    color-scheme: dark;
+    font-family: "Raleway Variable", "Segoe UI", Arial, sans-serif;
+}
+
+.scoreup-login {
+    --login-gutter: clamp(0.75rem, 3.6vmin, 2.75rem);
+    --login-block-gutter: clamp(0.5rem, 2.25dvh, 2rem);
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    padding: var(--login-block-gutter) var(--login-gutter);
+    background:
+        radial-gradient(ellipse at 13% 20%, #b0000c26, transparent 42%),
+        linear-gradient(
+            145deg,
+            var(--login-navy),
+            color-mix(in srgb, var(--login-navy) 72%, black)
+        );
+}
+
+.scoreup-login-card {
+    display: grid;
+    width: min(100%, 82rem);
+    overflow: clip;
+    border: 1px solid var(--login-line);
+    border-radius: clamp(1.05rem, 2.7vw, 2rem);
+    background: var(--login-navy);
+    box-shadow: 0 30px 80px #0005;
+    animation: scoreup-login-appear 420ms ease-out both;
+}
+
+@keyframes scoreup-login-appear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.scoreup-login-brand {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(1rem, 4vh, 3rem);
+    overflow: hidden;
+    padding: clamp(1.35rem, 6dvh, 4.4rem) clamp(1.35rem, 4.8vw, 4.4rem);
+    background:
+        radial-gradient(ellipse at 71% 18%, #e3061366, transparent 65%),
+        linear-gradient(145deg, var(--login-navy) 9%, #b0000c 145%);
+}
+
+.scoreup-login-brand::before,
+.scoreup-login-brand::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+}
+
+.scoreup-login-brand::before {
+    background:
+        repeating-linear-gradient(
+            130deg,
+            transparent 0 14px,
+            #fff0 15px 27px,
+            #fff1 28px 29px
+        ),
+        linear-gradient(148deg, #e30613b3, #b0000c0d 82%);
+    clip-path: polygon(79% 0, 100% 0, 100% 56%, 36% 92%, 62% 52%, 39% 52%);
+}
+
+.scoreup-login-brand::after {
+    background: linear-gradient(126deg, #fff0 28%, #fff2 100%);
+    clip-path: polygon(100% 46%, 100% 100%, 34% 100%);
+}
+
+.scoreup-login-logo {
+    display: inline-block;
+    max-width: 100%;
+}
+
+.scoreup-login-brand-copy {
+    max-width: 36rem;
+}
+
+.scoreup-login-eyebrow {
+    color: var(--login-tint);
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.scoreup-login-brand h2 {
+    margin-block: 0.65rem 0.9rem;
+    font-size: clamp(1.55rem, 3.55vw, 3.65rem);
+    font-weight: 850;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+}
+
+.scoreup-login-brand h2 span {
+    display: block;
+}
+
+.scoreup-login-brand-copy > p:last-child,
+.scoreup-login-heading > p:last-child,
+.scoreup-login-description {
+    color: var(--login-muted);
+    font-size: 0.93rem;
+    font-weight: 550;
+    line-height: 1.55;
+}
+
+.scoreup-login-panel {
+    display: grid;
+    min-width: 0;
+    align-items: center;
+    padding: clamp(0.9rem, 3.5dvh, 3.65rem) clamp(1.25rem, 4vw, 3.65rem);
+    background: var(--login-navy);
+}
+
+.scoreup-login-content {
+    width: 100%;
+    max-width: 31rem;
+    margin-inline: auto;
+}
+
+.scoreup-login-heading h1 {
+    margin-block: 0.45rem 0.55rem;
+    font-size: clamp(2rem, min(4vw, 6.5dvh), 3.55rem);
+    font-weight: 850;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+}
+
+.scoreup-login-form {
+    display: grid;
+    gap: clamp(0.65rem, 1.7vh, 1.1rem);
+    margin-block-start: clamp(0.9rem, 3vh, 1.8rem);
+}
+
+.scoreup-login-field {
+    display: grid;
+    gap: 0.375rem;
+}
+.scoreup-login-field > label {
+    font-size: 0.875rem;
+    font-weight: 750;
+}
+
+.scoreup-login-input-wrap {
+    position: relative;
+}
+
+.scoreup-login-input-wrap input {
+    display: block;
+    width: 100%;
+    min-height: 3.2rem;
+    border: 1px solid var(--login-line);
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--login-white) 7%, var(--login-navy));
+    color: var(--login-white);
+    padding: 0.65rem 0.95rem 0.65rem 2.65rem;
+    font: inherit;
+    font-size: max(1rem, 16px);
+    transition:
+        border-color 170ms ease,
+        background-color 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.scoreup-login-input-wrap input::placeholder {
+    color: var(--login-muted);
+    opacity: 0.9;
+}
+.scoreup-login-input-wrap input[aria-invalid="true"] {
+    border-color: var(--login-tint);
+}
+
+.scoreup-login-input-wrap input:focus {
+    border-color: var(--login-red);
+    outline: 0;
+    box-shadow: 0 0 0 3px #e3061344;
+}
+
+.scoreup-login-input-wrap input:-webkit-autofill {
+    -webkit-text-fill-color: var(--login-white);
+    box-shadow: 0 0 0 1000px #252c3a inset;
+}
+
+.scoreup-login-input-wrap input.scoreup-login-password {
+    padding-inline-end: 3rem;
+}
+
+.scoreup-login-field-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.95rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    translate: 0 -50%;
+    color: var(--login-tint);
+    pointer-events: none;
+}
+
+.scoreup-login-eye,
+.scoreup-login-close {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 0.6rem;
+    color: var(--login-muted);
+    cursor: pointer;
+    transition:
+        color 170ms ease,
+        background-color 170ms ease;
+}
+
+.scoreup-login-eye {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    translate: 0 -50%;
+}
+
+:is(.scoreup-login-eye, .scoreup-login-close):hover {
+    background: #fff1;
+    color: var(--login-white);
+}
+
+.scoreup-login-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.95rem;
+    min-height: 1.65rem;
+    font-size: 0.82rem;
+}
+
+.scoreup-login-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--login-gray);
+    cursor: pointer;
+}
+
+.scoreup-login-options input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--login-red);
+}
+
+.scoreup-login-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--login-tint);
+    font-weight: 750;
+    text-underline-offset: 0.22em;
+    cursor: pointer;
+    transition: color 170ms ease;
+}
+
+.scoreup-login-link:hover {
+    color: var(--login-white);
+    text-decoration: underline;
+}
+
+.scoreup-login-primary,
+.scoreup-login-passkey button[data-slot="button"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    width: 100%;
+    min-height: 3.15rem;
+    border-radius: 0.8rem;
+    padding: 0.65rem 1rem;
+    color: var(--login-white);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background-color 170ms ease,
+        border-color 170ms ease,
+        box-shadow 170ms ease;
+}
+
+.scoreup-login-primary {
+    border: 1px solid transparent;
+    background: var(--login-red);
+    box-shadow: 0 10px 22px #b0000c3b;
+}
+
+.scoreup-login-primary:hover:not(:disabled) {
+    background: var(--login-deep-red);
+}
+
+.scoreup-login-passkey:not(:empty) {
+    margin-block-start: 0.75rem;
+}
+
+.scoreup-login-passkey button[data-slot="button"] {
+    border: 1px solid var(--login-line);
+    background: transparent;
+}
+
+.scoreup-login-passkey button[data-slot="button"]:hover:not(:disabled) {
+    border-color: var(--login-red);
+    background: #e306131a;
+}
+
+.scoreup-login-passkey button[data-slot="button"] svg {
+    color: var(--login-tint);
+}
+
+:is(.scoreup-login, .scoreup-login-dialog)
+    :is(a, button, input[type="checkbox"]):focus-visible {
+    outline: 2px solid var(--login-tint);
+    outline-offset: 3px;
+}
+
+:is(.scoreup-login-primary, .scoreup-login-passkey button):disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.scoreup-login-footer {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    border-top: 1px solid var(--login-line);
+    margin-block-start: clamp(0.9rem, 2.45vh, 1.4rem);
+    padding-block-start: clamp(0.75rem, 1.8vh, 1.15rem);
+    text-align: center;
+    font-size: 0.83rem;
+}
+
+.scoreup-login-footer p {
+    max-width: 45ch;
+    color: var(--login-muted);
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+:is(.scoreup-login, .scoreup-login-dialog) .scoreup-login-error,
+.scoreup-login-passkey p {
+    color: var(--login-tint);
+    font-weight: 650;
+}
+
+.scoreup-login-status {
+    margin-block-start: 0.85rem;
+    border: 1px solid var(--login-line);
+    border-radius: 0.7rem;
+    background: #fff1;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+}
+
+.scoreup-login-overlay {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    background: #080b13c9;
+    backdrop-filter: blur(5px);
+}
+
+.scoreup-login-dialog {
+    position: fixed;
+    z-index: 51;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    width: min(calc(100% - 2rem), 28rem);
+    max-height: calc(100dvh - 2rem);
+    overflow: auto;
+    border: 1px solid var(--login-line);
+    border-radius: 1.35rem;
+    background: var(--login-navy);
+    padding: clamp(1.1rem, 4vw, 1.8rem);
+    box-shadow: 0 22px 68px #0008;
+}
+
+.scoreup-login-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+.scoreup-login-dialog-header h2 {
+    margin-block: 0.35rem 0.45rem;
+    font-size: 1.64rem;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+}
+
+@media (min-width: 52rem) {
+    .scoreup-login {
+        padding-inline: 5vw;
+    }
+
+    .scoreup-login-card {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        width: 100%;
+        min-height: 90.5dvh;
+    }
+
+    .scoreup-login-brand {
+        padding-inline: clamp(1.35rem, 3.4vw, 4rem);
+    }
+
+    .scoreup-login-panel {
+        padding-block: clamp(1rem, 5dvh, 3.75rem);
+        padding-inline: clamp(1.25rem, 3.1vw, 3.6rem);
+    }
+
+    .scoreup-login-content {
+        max-width: none;
+    }
+}
+
+@media (max-height: 50rem), (width < 52rem) {
+    .scoreup-login-panel {
+        padding-block: clamp(0.75rem, 2.7dvh, 1.5rem);
+    }
+
+    .scoreup-login-form {
+        gap: 0.6rem;
+        margin-block-start: 0.8rem;
+    }
+
+    .scoreup-login .scoreup-login-input-wrap input,
+    .scoreup-login .scoreup-login-primary,
+    .scoreup-login-passkey button[data-slot="button"] {
+        min-height: 2.75rem;
+        padding-block: 0.4rem;
+    }
+
+    .scoreup-login-passkey:not(:empty) {
+        margin-block-start: 0.55rem;
+    }
+
+    .scoreup-login-footer {
+        gap: 0.3rem;
+        margin-block-start: 0.65rem;
+        padding-block-start: 0.55rem;
+    }
+}
+
+@media (width < 52rem) {
+    .scoreup-login-brand,
+    .scoreup-login-panel {
+        padding: 0.85rem 1rem;
+    }
+
+    .scoreup-login-brand {
+        gap: 0.6rem;
+    }
+
+    .scoreup-login-logo {
+        max-width: 9rem;
+    }
+
+    .scoreup-login-brand h2 {
+        margin-block: 0.3rem 0.4rem;
+        font-size: clamp(1.35rem, 4vw, 2rem);
+    }
+
+    .scoreup-login-brand-copy > p:last-child,
+    .scoreup-login-heading > p:last-child {
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+
+    .scoreup-login-heading h1 {
+        margin-block: 0.25rem 0.4rem;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scoreup-login-card {
+        animation: none;
+    }
+    :is(.scoreup-login, .scoreup-login-dialog) :is(input, button, a) {
+        transition: none;
+    }
+}

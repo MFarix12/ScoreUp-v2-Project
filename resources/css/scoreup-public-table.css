@@ -1,0 +1,364 @@
+.scoreup-public-table {
+    --dt-muted: #536176;
+    --dt-surface: #fff;
+    --dt-positive: #16603e;
+    --dt-warning: #804c06;
+    position: relative;
+    container: scoreup-public-table / inline-size;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #dce2eb;
+    border-radius: 1rem;
+    background: #fff;
+    color: #111827;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.scoreup-public-table table {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 0;
+    text-align: start;
+}
+
+.scoreup-public-table :is(th, td) {
+    padding: 0.85rem clamp(0.35rem, 1.1cqi, 1.2rem);
+    border-bottom: 1px solid #dce2eb;
+    text-align: start;
+    vertical-align: middle;
+}
+
+.scoreup-public-table thead th {
+    background: #f5f6f8;
+    color: #475569;
+    font-weight: 650;
+}
+
+.scoreup-public-table thead th:first-child {
+    border-start-start-radius: 1rem;
+}
+.scoreup-public-table thead th:last-child {
+    border-start-end-radius: 1rem;
+}
+.scoreup-public-table tbody tr:last-child > * {
+    border-bottom: 0;
+}
+.scoreup-public-table tbody tr {
+    transition: background-color 150ms ease;
+}
+.scoreup-public-table
+    tbody
+    tr:is(:hover, :focus-within, [data-selected='true']) {
+    background: #fcf2f3;
+}
+.scoreup-public-table tbody tr:last-child > :first-child {
+    border-end-start-radius: 1rem;
+}
+.scoreup-public-table tbody tr:last-child > :last-child {
+    border-end-end-radius: 1rem;
+}
+.scoreup-public-table
+    tbody
+    tr:is([data-highlight='true'], [data-selected='true'])
+    > :first-child {
+    box-shadow: inset 3px 0 #e30613;
+}
+.scoreup-public-table [data-numeric='true'] {
+    text-align: center;
+    padding-inline: 0.25rem;
+}
+.scoreup-public-table [data-emphasized='true'] {
+    color: #b0000c;
+    font-weight: 750;
+}
+.scoreup-public-table tbody th {
+    font-weight: 650;
+}
+.scoreup-public-cell-value {
+    min-width: 0;
+}
+.scoreup-public-cell-label {
+    display: none;
+}
+.scoreup-public-table small {
+    color: #536176;
+}
+.scoreup-public-table .scoreup-ranking-team {
+    display: flex;
+    min-width: 0;
+    gap: 0.65rem;
+}
+.scoreup-public-table .scoreup-ranking-team > span {
+    min-width: 0;
+}
+.scoreup-public-table .scoreup-ranking-next {
+    min-width: 0;
+}
+.scoreup-public-table .scoreup-ranking-next small {
+    color: #536176;
+}
+.scoreup-public-table .scoreup-match-team {
+    overflow-wrap: normal;
+}
+.scoreup-public-table .scoreup-match-teams {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.scoreup-public-table .scoreup-form-tokens {
+    flex-wrap: wrap;
+}
+.scoreup-public-table .scoreup-medal-heading[data-medal='gold'] {
+    color: #804c06;
+}
+.scoreup-public-table .scoreup-medal-heading[data-medal='bronze'] {
+    color: #a81224;
+}
+.scoreup-public-table .scoreup-medal-heading {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+}
+.scoreup-public-table .scoreup-public-table-message {
+    text-align: center;
+    color: #536176;
+    padding: 1.75rem 1rem;
+}
+.scoreup-public-table-message svg {
+    margin: 0 auto 0.55rem;
+    color: #b0000c;
+}
+.scoreup-public-table-skeleton {
+    display: block;
+    height: 0.85rem;
+    border-radius: 0.35rem;
+    background: #dce2eb;
+    animation: scoreup-public-table-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes scoreup-public-table-pulse {
+    to {
+        opacity: 0.4;
+    }
+}
+
+.scoreup-public-table-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    border-top: 1px solid #dce2eb;
+    padding: 0.85rem;
+    color: #536176;
+}
+
+.scoreup-public-table-pagination button,
+.scoreup-public-table-details {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #dce2eb;
+    border-radius: 0.55rem;
+    color: #111827;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+.scoreup-public-table-pagination button:hover:not(:disabled),
+.scoreup-public-table-details:hover {
+    background: #fcf2f3;
+    color: #b0000c;
+}
+.scoreup-public-table-pagination button:disabled {
+    color: #64748b;
+    cursor: default;
+}
+
+@container scoreup-public-table (max-width: 72rem) {
+    .scoreup-public-table .scoreup-match-team {
+        display: grid;
+        justify-items: start;
+        gap: 0.3rem;
+    }
+    .scoreup-public-table .scoreup-match-team[data-side='home'] {
+        justify-items: end;
+    }
+}
+
+@container scoreup-public-table (max-width: 54rem) {
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        :is(table, tbody) {
+        display: block;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        colgroup {
+        display: none;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        tbody
+        tr {
+        display: grid;
+        gap: 0.65rem 0.85rem;
+        padding: 0.9rem 1rem;
+        border-bottom: 1px solid #dce2eb;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        tbody
+        tr:last-child {
+        border-bottom: 0;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        tbody
+        :is(th, td) {
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        text-align: start;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        tbody
+        tr[data-selected='true'] {
+        box-shadow: inset 3px 0 #e30613;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        .scoreup-public-cell-label {
+        display: block;
+        color: #536176;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+    .scoreup-public-table:is(
+            [data-layout='matches'],
+            [data-layout='standings'],
+            [data-layout='medals']
+        )
+        .scoreup-public-table-message {
+        grid-column: 1 / -1;
+        padding: 0.85rem;
+        text-align: center;
+    }
+    .scoreup-public-table[data-layout='matches'] tbody tr {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .scoreup-public-table[data-layout='matches'] [data-column='match'] {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid #dce2eb;
+    }
+    .scoreup-public-table[data-layout='matches'] [data-column='details'] {
+        align-self: end;
+        justify-self: end;
+    }
+    .scoreup-public-table[data-layout='matches']
+        [data-column='details']
+        .scoreup-public-cell-label {
+        display: none;
+    }
+    .scoreup-public-table[data-layout='standings'] tbody tr {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .scoreup-public-table[data-layout='standings'] [data-column='team'] {
+        grid-area: 1 / 1 / 2 / 4;
+        align-self: center;
+    }
+    .scoreup-public-table[data-layout='standings'] [data-column='position'] {
+        grid-area: 1 / 4 / 2 / 5;
+        justify-self: end;
+        align-self: center;
+        text-align: center;
+    }
+    .scoreup-public-table[data-layout='standings'] [data-column='form'] {
+        grid-column: 1 / 3;
+    }
+    .scoreup-public-table[data-layout='standings'] [data-column='next'] {
+        grid-column: 3 / -1;
+    }
+    .scoreup-public-table[data-layout='medals'] tbody tr {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .scoreup-public-table[data-layout='medals'] [data-column='team'] {
+        grid-area: 1 / 1 / 2 / 4;
+    }
+    .scoreup-public-table[data-layout='medals'] [data-column='position'] {
+        grid-area: 1 / 4 / 2 / 5;
+        align-self: center;
+        justify-self: end;
+    }
+    .scoreup-public-table[data-layout='medals'] .scoreup-medal-heading svg {
+        display: none;
+    }
+}
+
+@container scoreup-public-table (max-width: 27rem) {
+    .scoreup-public-table[data-layout='standings'] [data-column='next'] {
+        grid-column: 1 / -1;
+    }
+    .scoreup-public-table .scoreup-match-teams {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+    }
+    .scoreup-public-table .scoreup-match-team[data-side] {
+        display: flex;
+        flex-direction: row;
+        text-align: start;
+        grid-column: 1;
+    }
+    .scoreup-public-table .scoreup-match-team[data-side='away'] {
+        grid-row: 2;
+    }
+    .scoreup-public-table .scoreup-match-score {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scoreup-public-table :is(tr, button, .scoreup-public-table-skeleton) {
+        animation: none;
+        transition: none;
+    }
+}
